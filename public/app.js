@@ -69,7 +69,7 @@ async function loadData() {
     renderCategories();
     renderProducts();
 
-  } catch (error) {
+  } catch {
 
     errorContainer.textContent =
       'Не вдалося завантажити меню. Спробуйте оновити сторінку.';
@@ -552,7 +552,7 @@ document
           .reset();
 
 
-      } catch (error) {
+      } catch {
 
         orderMessage.textContent =
           'Не вдалося оформити замовлення. Спробуйте ще раз.';

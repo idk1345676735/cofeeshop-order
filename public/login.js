@@ -60,7 +60,7 @@ form.addEventListener(
       window.location.href =
         '/admin.html';
 
-    } catch (error) {
+    } catch {
 
       message.textContent =
         'Невірний логін або пароль.';
