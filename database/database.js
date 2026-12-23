@@ -112,4 +112,3 @@ if (categoryCount === 0) {
 
 module.exports = db;
 
-

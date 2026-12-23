@@ -112,7 +112,7 @@ async function loadAdminData() {
     renderCategoryOptions();
 
 
-  } catch (error) {
+  } catch {
 
     productsContainer.innerHTML = `
       <div class="state-message error">
@@ -529,7 +529,7 @@ async function loadOrders() {
     renderOrders();
 
 
-  } catch (error) {
+  } catch {
 
     ordersContainer.innerHTML = `
       <div class="state-message error">
