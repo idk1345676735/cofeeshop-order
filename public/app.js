@@ -1,3 +1,27 @@
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function safeImageUrl(value) {
+  if (typeof value !== 'string' || !value.trim()) {
+    return '';
+  }
+
+  try {
+    const url = new URL(value, window.location.href);
+    return ['http:', 'https:'].includes(url.protocol)
+      ? url.href
+      : '';
+  } catch {
+    return '';
+  }
+}
+
 let products = [];
 let categories = [];
 let cart = [];
@@ -69,7 +93,7 @@ async function loadData() {
     renderCategories();
     renderProducts();
 
-  } catch (error) {
+  } catch {
 
     errorContainer.textContent =
       'Не вдалося завантажити меню. Спробуйте оновити сторінку.';
@@ -171,13 +195,15 @@ function renderProducts() {
 
     card.className = 'product-card';
 
+    const imageUrl = safeImageUrl(product.image);
+
     const imageMarkup =
-      product.image
+      imageUrl
         ? `
           <div class="product-image">
             <img
-              src="${product.image}"
-              alt="${product.name}"
+              src="${escapeHtml(imageUrl)}"
+              alt="${escapeHtml(product.name)}"
               onerror="this.parentElement.classList.add('image-placeholder'); this.remove();"
             >
           </div>
@@ -195,13 +221,13 @@ function renderProducts() {
       <div class="product-content">
 
         <span class="product-category">
-          ${product.category_name || ''}
+          ${escapeHtml(product.category_name || '')}
         </span>
 
-        <h3>${product.name}</h3>
+        <h3>${escapeHtml(product.name)}</h3>
 
         <p>
-          ${product.description || 'Без опису'}
+          ${escapeHtml(product.description || 'Без опису')}
         </p>
 
         <div class="product-footer">
@@ -336,7 +362,7 @@ function renderCart() {
       <div class="cart-item-info">
 
         <strong>
-          ${item.product.name}
+          ${escapeHtml(item.product.name)}
         </strong>
 
         <span>
@@ -356,7 +382,7 @@ function renderCart() {
         </button>
 
         <span>
-          ${item.quantity}
+          ${escapeHtml(item.quantity)}
         </span>
 
         <button
@@ -552,7 +578,7 @@ document
           .reset();
 
 
-      } catch (error) {
+      } catch {
 
         orderMessage.textContent =
           'Не вдалося оформити замовлення. Спробуйте ще раз.';

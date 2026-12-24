@@ -1,3 +1,12 @@
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 const adminToken =
   localStorage.getItem('adminToken');
 
@@ -64,7 +73,20 @@ const productMessage =
 async function loadAdminData() {
 
   try {
+    const sessionResponse = await fetch('/api/admin/session', {
+      headers: {
+        Authorization: `Bearer ${adminToken}`
+      },
+      cache: 'no-store'
+    });
 
+    if (handleUnauthorized(sessionResponse)) {
+      return;
+    }
+
+    if (!sessionResponse.ok) {
+      throw new Error();
+    }
     const [
       productsResponse,
       categoriesResponse
@@ -112,7 +134,7 @@ async function loadAdminData() {
     renderCategoryOptions();
 
 
-  } catch (error) {
+  } catch {
 
     productsContainer.innerHTML = `
       <div class="state-message error">
@@ -148,11 +170,11 @@ function renderAdminProducts() {
       <div>
 
         <strong>
-          ${product.name}
+          ${escapeHtml(product.name)}
         </strong>
 
         <span>
-          ${product.category_name || ''}
+          ${escapeHtml(product.category_name || '')}
         </span>
 
       </div>
@@ -529,7 +551,7 @@ async function loadOrders() {
     renderOrders();
 
 
-  } catch (error) {
+  } catch {
 
     ordersContainer.innerHTML = `
       <div class="state-message error">
@@ -580,8 +602,8 @@ function renderOrders() {
           <li>
 
             <span>
-              ${item.product_name}
-              × ${item.quantity}
+              ${escapeHtml(item.product_name)}
+              × ${escapeHtml(item.quantity)}
             </span>
 
             <strong>
@@ -607,7 +629,7 @@ function renderOrders() {
           </span>
 
           <h3>
-            №${order.id}
+            №${escapeHtml(order.id)}
           </h3>
 
         </div>
@@ -624,11 +646,11 @@ function renderOrders() {
       <div class="customer-info">
 
         <span>
-          ${order.customer_name}
+          ${escapeHtml(order.customer_name)}
         </span>
 
         <span>
-          ${order.customer_phone}
+          ${escapeHtml(order.customer_phone)}
         </span>
 
       </div>
@@ -640,7 +662,7 @@ function renderOrders() {
 
 
       <small>
-        ${order.created_at}
+        ${escapeHtml(order.created_at)}
       </small>
     `;
 
