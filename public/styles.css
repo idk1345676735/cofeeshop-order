@@ -817,3 +817,28 @@ textarea {
     transform: scale(1);
   }
 }
+
+.admin-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (max-width: 480px) {
+  .admin-body .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .admin-header-actions {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .admin-header-actions > * {
+    flex: 1;
+    text-align: center;
+  }
+}
