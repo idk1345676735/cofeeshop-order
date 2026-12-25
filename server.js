@@ -1,3 +1,4 @@
+const path = require('path');
 const express = require('express');
 const cors = require('cors');
 
@@ -16,7 +17,7 @@ const adminRouter =
 require('./database/database');
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 app.use(cors());
 
@@ -25,7 +26,7 @@ app.use(
 );
 
 app.use(
-  express.static('public')
+  express.static(path.join(__dirname, 'public'))
 );
 
 app.use(

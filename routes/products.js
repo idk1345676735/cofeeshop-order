@@ -14,31 +14,31 @@ const {
   requireAdmin
 } = require('../middleware/adminAuth');
 
-const router = express.Router();
+const productRouter = express.Router();
 
-router.get(
+productRouter.get(
   '/',
   getProducts
 );
 
-router.post(
+productRouter.post(
   '/',
   requireAdmin,
   validateProduct,
   createProduct
 );
 
-router.put(
+productRouter.put(
   '/:id',
   requireAdmin,
   validateProduct,
   updateProduct
 );
 
-router.delete(
+productRouter.delete(
   '/:id',
   requireAdmin,
   deleteProduct
 );
 
-module.exports = router;
+module.exports = productRouter;
